@@ -1,7 +1,7 @@
 // Conexión entre la pantalla principal y los móviles.
-// Usa servidores MQTT públicos y gratuitos (varios a la vez, por si alguno falla). Los mensajes van cifrados con el código de la sala.
+// Usa servidores MQTT públicos y gratuitos (varios a la vez, por si alguno falla o la red bloquea su puerto; los dos últimos van por el 443). Los mensajes van cifrados con el código de la sala.
 {
-const SERVIDORES=window.SERVIDORES||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const SERVIDORES=window.SERVIDORES||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://public:public@public.cloud.shiftr.io:443'];
 const txt=new TextEncoder(),des=new TextDecoder();
 const huella=t=>crypto.subtle.digest('SHA-256',txt.encode(t));
 const LETRAS='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sin las que se confunden: I, L, O, 0, 1
