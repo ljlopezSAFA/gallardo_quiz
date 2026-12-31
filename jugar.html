@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quiz navideño: jugar</title>
+<style>
+@font-face{font-family:"Lilita One";src:url(fuentes/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:700;src:url(fuentes/nunito-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:900;src:url(fuentes/nunito-900.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--rojo:#7d1026;--noche:#4a0818;--crema:#fff4e0;--oro:#ffc94d;--tinta:#3a0712;--verde:#12853b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--noche)}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(var(--noche),var(--rojo) 75%);color:var(--crema);font:700 17px/1.35 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#luces{display:block;width:100%;height:44px;flex:none}
+#yo{display:flex;align-items:center;gap:8px;padding:4px 18px;font-weight:900}
+#yo span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#yo span:last-child{margin-left:auto;flex:none;color:var(--oro)}
+#aviso{margin:4px 18px;padding:8px 14px;border-radius:12px;background:var(--tinta);text-align:center;font-size:15px}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:10px 18px 22px}
+section{flex:1;display:flex;flex-direction:column;gap:14px}
+.medio{justify-content:center;align-items:center;text-align:center}
+.medio h1{font-size:clamp(34px,11vw,54px)}.medio p{margin:0;font-size:19px}
+label{font-size:18px}
+input{width:100%;margin-top:6px;border:0;border-radius:16px;background:var(--crema);color:var(--tinta);font-weight:900;font-size:22px;padding:.55em .8em}
+#codigo{text-transform:uppercase;letter-spacing:.12em}
+#caretos{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px;margin-top:6px}
+#caretos button{border:3px solid transparent;border-radius:14px;background:#ffffff1f;font-size:27px;line-height:1;min-height:52px;padding:0}
+#caretos [aria-pressed=true]{background:var(--crema);border-color:var(--oro)}
+.grande{border:0;border-radius:99px;background:var(--oro);color:var(--tinta);font-weight:900;font-size:22px;padding:.55em 1.6em;min-height:54px}
+.grande:disabled{opacity:.6}
+#careto{font-size:84px;line-height:1.1}
+#barra{height:12px;border-radius:9px;background:#ffffff2e;overflow:hidden}#barra i{display:block;height:100%;background:var(--oro);border-radius:9px;transform-origin:0 50%}
+#barra.poco i{background:#ff7a5c}
+#num{display:flex;justify-content:space-between;color:var(--oro)}
+#preg{font-size:clamp(23px,6.6vw,32px);text-align:center;margin:auto 0}
+#ops{display:grid;gap:10px}
+#ops button{display:flex;align-items:center;gap:.6em;text-align:left;border:0;background:var(--crema);color:var(--tinta);border-radius:30px;padding:.45em 1em .45em .45em;font-weight:900;font-size:19px;line-height:1.15;min-height:58px}
+#ops b{flex:none;width:2em;height:2em;border-radius:50%;background:var(--rojo);color:var(--crema);display:grid;place-items:center}
+#ops button:disabled{cursor:default;opacity:.4}#ops .mia{opacity:1!important;box-shadow:0 0 0 4px var(--oro)}
+#nota{margin:0;text-align:center;min-height:1.4em}
+body.bien{background:linear-gradient(#0b5527,var(--verde) 75%)}body.mal{background:linear-gradient(#250710,#5c1524 75%)}
+#gana{font:400 clamp(44px,15vw,72px)/1 "Lilita One",Nunito,sans-serif;color:var(--oro)}
+#puesto{background:#00000038;border-radius:20px;padding:14px 22px;font-size:20px}
+#puesto strong{display:block;font:400 34px/1.1 "Lilita One",Nunito,sans-serif}
+@media(orientation:landscape) and (max-height:520px){#luces{height:28px}main{max-width:820px}#ops{grid-template-columns:1fr 1fr}#ops button{min-height:50px;font-size:17px}#preg{font-size:22px}.medio{gap:8px}.medio h1{font-size:34px}#careto{font-size:50px}}
+</style>
+</head>
+<body>
+<svg id="luces" viewBox="0 0 800 88" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<div id="yo" hidden><span></span><span></span></div>
+<div id="aviso" role="status" hidden></div>
+<main>
+<section id="entrar">
+<h1 style="font-size:clamp(30px,9vw,44px);text-align:center">Quiz navideño</h1>
+<form id="f" style="display:contents">
+<label id="lcod">Código que sale en la tele<input id="codigo" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<label>¿Cómo te llamas?<input id="nombre" maxlength="14" autocomplete="off" spellcheck="false" required></label>
+<div><span id="lc">Elige tu dibujo</span><div id="caretos" role="group" aria-labelledby="lc"></div></div>
+<button class="grande" id="entra">Entrar</button>
+</form>
+</section>
+<section id="espera" class="medio" hidden><div id="careto"></div><h1 id="et"></h1><p id="ep"></p></section>
+<section id="juego" hidden>
+<div id="num"><span></span><span></span></div>
+<div id="barra"><i></i></div>
+<h2 id="preg"></h2>
+<div id="ops"></div>
+<p id="nota" role="status"></p>
+</section>
+<section id="res" class="medio" hidden><h1 id="rt"></h1><div id="gana"></div><p id="rp"></p><div id="puesto"><strong></strong><span></span></div></section>
+</main>
+<script src="js/mqtt.min.js"></script>
+<script src="js/red.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),L='ABCDEF',CARETOS=['🎅','🤶','🦌','⛄','🎄','🎁','⭐','🔔','👑','🐫','🐧','🍪','🧦','🥂','🍬','🦃'];
+const COL=['#ffc94d','#ff5a4f','#fff4e0','#ff9b3d'];let g='',b='';
+for(let s=0;s<4;s++){const x=s*200;g+=`M${x} 6Q${x+100} 66 ${x+200} 6`;for(let k=0;k<5;k++){const t=.1+k*.2,y=6*(1-t)**2+132*t*(1-t)+6*t*t;b+=`<circle cx="${x+200*t}" cy="${y+16}" r="11" fill="${COL[(s*5+k)%4]}"/>`}}
+$('luces').innerHTML=`<path d="${g}" fill="none" stroke="#2b0710" stroke-width="4"/>${b}`;
+
+const lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{}},guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const miles=n=>n.toLocaleString('es-ES',{useGrouping:'always'});
+let sala='',yo=null,red=null,E=null,visto=0,llega=0,q=null,t0=0,fin=0,mia=null,conectados=0,dentro=false,cara=CARETOS[Math.floor(Math.random()*CARETOS.length)];
+const muestra=id=>{for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id};
+const aviso=t=>{$('aviso').hidden=!t;$('aviso').textContent=t||''};
+const pintaCaras=()=>{for(const x of $('caretos').children)x.setAttribute('aria-pressed',x.textContent===cara)};
+for(const c of CARETOS){const x=document.createElement('button');x.type='button';x.textContent=c;x.onclick=()=>{cara=c;pintaCaras()};$('caretos').append(x)}
+pintaCaras();
+
+const pasa=(t,p)=>{$('careto').textContent=yo.e;$('et').textContent=t;$('ep').textContent=p;muestra('espera')};
+const pinta=()=>{
+  if(!yo)return;
+  const j=E?.J.find(x=>x[0]===yo.i);
+  document.body.className='';
+  if(!E||!j){$('yo').hidden=true;return pasa('Entrando…',conectados?'Buscando la sala en la tele':'Conectando')}
+  const[,nom,,pts,pos,gan,ok,racha,ac]=j,n=E.J.length;
+  $('yo').hidden=false;$('yo').children[0].textContent=`${yo.e} ${nom}`;$('yo').children[1].textContent=`${miles(pts)} puntos`;
+  if(E.f==='sala')return pasa(`¡Estás dentro, ${nom}!`,'Mira la tele: empezamos enseguida');
+  if(E.f==='preg'){
+    if(q!==E.q){ // pregunta nueva
+      q=E.q;t0=Date.now();mia=lee('quiz-r')?.q===E.g+q?lee('quiz-r').c:null;
+      $('preg').textContent=E.p;$('ops').replaceChildren(...E.o.map((t,k)=>{
+        const x=document.createElement('button'),l=document.createElement('b'),s=document.createElement('span');l.textContent=L[k];s.textContent=t;x.append(l,s);x.dataset.l=L[k];x.onclick=()=>responde(L[k]);return x}));
+      scrollTo(0,0);
+    }
+    $('num').children[0].textContent=`Pregunta ${E.n} de ${E.N}`;
+    for(const x of $('ops').children){x.disabled=!!mia||Date.now()>fin;x.classList.toggle('mia',x.dataset.l===mia)}
+    $('nota').textContent=mia?(E.R.includes(yo.i)?'Respuesta enviada. ¡Ya no se puede cambiar!':'Enviando…'):Date.now()>fin?'¡Se acabó el tiempo!':'';
+    return muestra('juego');
+  }
+  const p=$('puesto').children;
+  const orden=[...E.J].sort((a,b)=>a[4]-b[4]),del=orden.filter(x=>x[3]>pts).pop();
+  p[0].textContent=`Vas ${pos}.º de ${n}`;
+  p[1].textContent=del?`A ${miles(del[3]-pts)} ${del[3]-pts===1?'punto':'puntos'} de ${del[1]}`:n>1?(orden.filter(x=>x[3]===pts).length>1?'Empate en cabeza':'Vas en cabeza'):'';
+  if(E.f==='fin'){
+    $('rt').textContent=pos===1?'¡Has ganado!':pos<4?'¡Al podio!':'¡Fin de la partida!';
+    $('gana').textContent=['🥇','🥈','🥉'][pos-1]||yo.e;$('rp').textContent=`${miles(pts)} puntos y ${ac} ${ac===1?'acierto':'aciertos'}`;
+    p[0].textContent=`Has quedado ${pos}.º de ${n}`;p[1].textContent='¡Feliz Navidad!';
+    if(pos<4)document.body.className='bien';
+  }else{
+    document.body.className=ok===1?'bien':'mal';
+    $('rt').textContent=ok===1?'¡Correcto!':ok===0?'¡Has fallado!':'Sin respuesta';
+    $('gana').textContent=ok===1?'+'+miles(gan):'0';
+    $('rp').textContent=ok===1?(racha>1?`¡Racha de ${racha} aciertos!`:'Mira la tele'):'La buena está en la tele';
+  }
+  muestra('res');
+};
+const manda=()=>{if(yo&&red)red.envia({k:'h',i:yo.i,n:yo.n,e:yo.e})};
+const mandaR=()=>{if(mia&&E?.f==='preg'&&q===E.q&&!E.R.includes(yo.i))red.envia({k:'r',i:yo.i,q,c:mia,ms:miaMs})};
+let miaMs=0;
+const responde=c=>{
+  if(mia||Date.now()>fin)return;
+  mia=c;miaMs=Date.now()-t0;guarda('quiz-r',{q:E.g+q,c});navigator.vibrate?.(30);pinta();mandaR();
+};
+const recibe=m=>{
+  if(!m.s||m.s<=visto)return;
+  const antes=E?.f+E?.q;visto=m.s;llega=Date.now();E=m;
+  if(m.f==='preg'&&(q!==m.q||Math.abs(fin-llega-m.m)>1500))fin=llega+m.m;
+  if(m.X?.includes(yo.i)){olvida();return aviso('Te han sacado de la sala. Puedes volver a entrar con tu nombre.')}
+  const j=m.J.some(x=>x[0]===yo.i);if(j)dentro=true;else manda();
+  if(m.f==='res'&&antes!==m.f+m.q&&m.J.find(x=>x[0]===yo.i)?.[6]===1)navigator.vibrate?.([60,50,60]);
+  pinta();estado();
+};
+const estado=()=>{
+  if(!yo)return;
+  const calla=Date.now()-llega>9000;
+  aviso(!conectados?'Sin conexión. Reintentando…':calla&&llega?'La tele no responde. Espera un momento…':calla&&Date.now()-inicio>9000?'No encuentro la sala. Comprueba que el código es el de la tele.':'');
+  $('salir')?.remove();
+  if(calla&&!llega&&Date.now()-inicio>9000){const x=document.createElement('button');x.id='salir';x.className='grande';x.textContent='Cambiar el código';x.onclick=()=>{olvida();$('lcod').hidden=false;aviso('')};$('espera').append(x)}
+};
+const olvida=()=>{red?.cierra();red=null;yo=null;E=null;visto=llega=0;q=mia=null;dentro=false;guarda('quiz-yo',null);document.body.className='';$('yo').hidden=true;$('entra').disabled=false;muestra('entrar')};
+let inicio=0;
+const entra=async()=>{
+  inicio=Date.now();guarda('quiz-yo',{sala,...yo});pinta();despierta();
+  try{red=await conecta(sala,'movil',m=>yo&&recibe(m),n=>{conectados=n;if(n){manda();mandaR()}if(yo){if(!E)pinta();estado()}})}
+  catch{olvida();aviso('Este navegador no puede conectarse. Prueba con Chrome o Safari.')}
+};
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('nombre').value.trim().replace(/\s+/g,' '),c=$('codigo').value.trim().toUpperCase();
+  if(c.length!==6){$('lcod').hidden=false;$('codigo').focus();return aviso('El código tiene 6 letras y números. Sale en la tele, junto al QR.')}
+  if(!n)return $('nombre').focus();
+  aviso('');$('entra').disabled=true;sala=c;history.replaceState(null,'','#'+c);guarda('quiz-nombre',n);
+  yo={i:azar(8),n,e:cara};entra();
+};
+setInterval(()=>{ // reintentos: nombre hasta estar dentro, respuesta hasta que la tele la confirme
+  if(!yo||!red)return;
+  if(!dentro)manda();mandaR();estado();
+},1500);
+setInterval(()=>{if(dentro)manda()},8000);
+const anima=()=>{
+  if(!$('juego').hidden&&E?.T){const r=Math.max(0,fin-Date.now());$('barra').firstElementChild.style.transform=`scaleX(${Math.min(1,r/E.T)})`;$('barra').classList.toggle('poco',r<5000);$('num').children[1].textContent=Math.ceil(r/1000)+' s';
+    if(!r&&!mia&&$('ops').firstElementChild?.disabled===false)pinta()}
+  requestAnimationFrame(anima)};anima();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){manda();mandaR()}});
+const arranca=()=>{
+  const c=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,''),a=lee('quiz-yo');
+  $('nombre').value=lee('quiz-nombre')||'';$('codigo').value=c;$('lcod').hidden=c.length===6;
+  if(a?.i&&(!c||a.sala===c)){sala=a.sala;yo={i:a.i,n:a.n,e:a.e};entra()}
+};
+addEventListener('hashchange',()=>location.reload());
+arranca();
+}
+</script>
+</body>
+</html>

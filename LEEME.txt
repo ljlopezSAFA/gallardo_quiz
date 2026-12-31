@@ -1,0 +1,10 @@
+QUIZ NAVIDEÑO CON MÓVILES
+
+Para subirlo: descomprime el .zip y sube TODO a la raíz del repositorio (index.html, jugar.html y las carpetas js, fuentes y video).
+index.html  = pantalla principal (la tele)
+jugar.html  = lo que se abre en cada móvil al escanear el QR
+
+Los móviles y la tele se comunican por servidores MQTT públicos y gratuitos (broker.emqx.io, broker.hivemq.com y test.mosquitto.org).
+Se usan los tres a la vez y los mensajes van cifrados con el código de la sala. Para usar otros, cambia SERVIDORES en js/red.js.
+
+Librerías incluidas: MQTT.js y qrcode-generator (las dos con licencia MIT). Letras: Lilita One y Nunito (licencia OFL).
